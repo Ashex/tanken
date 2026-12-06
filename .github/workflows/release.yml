@@ -132,6 +132,7 @@ jobs:
       - name: Attach AUR files to the release
         run: |
           pacman -S --noconfirm --needed github-cli >/dev/null
+          cp .SRCINFO cosmic-ext-applet-tanken-bin.SRCINFO
           GH_TOKEN="${GITHUB_TOKEN}" gh release upload "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
-            PKGBUILD .SRCINFO *.pkg.tar.zst
+            PKGBUILD cosmic-ext-applet-tanken-bin.SRCINFO *.pkg.tar.zst
