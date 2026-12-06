@@ -130,9 +130,12 @@ jobs:
         run: namcap PKGBUILD
 
       - name: Attach AUR files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           pacman -S --noconfirm --needed github-cli >/dev/null
           cp .SRCINFO cosmic-ext-applet-tanken-bin.SRCINFO
-          GH_TOKEN="${GITHUB_TOKEN}" gh release upload "${GITHUB_REF_NAME}" \
+          gh release upload "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
+            --clobber \
             PKGBUILD cosmic-ext-applet-tanken-bin.SRCINFO *.pkg.tar.zst
